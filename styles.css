@@ -77,6 +77,34 @@ a { color: var(--accent); }
   background: #fff; padding: 6px 10px; border-radius: 999px; white-space: nowrap;
 }
 
+/* ── Language switch (한국어 / EN) ─────────────────────────────────────── */
+.header-tools { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 2px; padding: 2px;
+  background: #f2f3f7; border: 1px solid var(--line); border-radius: 999px;
+}
+.lang-btn {
+  font-family: inherit; font-size: 12px; font-weight: 600; line-height: 1;
+  color: var(--muted); background: transparent; border: 0; border-radius: 999px;
+  padding: 7px 11px; min-height: 32px; cursor: pointer; white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+.lang-btn:hover { color: var(--ink-2); background: rgba(255, 255, 255, 0.7); }
+.lang-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lang-btn[aria-pressed="true"] {
+  background: #fff; color: var(--accent);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08), 0 1px 3px rgba(16, 24, 40, 0.04);
+}
+
+/* Korean lines break at word boundaries, not mid-word. */
+:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
+:lang(ko) .question { line-height: 1.42; }
+:lang(ko) .hero h1 { line-height: 1.18; letter-spacing: -0.03em; }
+
+@media (max-width: 640px) {
+  .header-chip { display: none; }
+}
+
 /* ── Layout ─────────────────────────────────────────────── */
 main { max-width: var(--maxw); margin: 0 auto; padding: 28px 24px 8px; }
 .screen { animation: rise 0.35s ease both; }
@@ -357,6 +385,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 28px 24px 8px; }
   main { padding: 18px 14px 6px; }
   .header-inner { padding: 12px 14px; }
   .header-chip { font-size: 11px; padding: 5px 8px; }
+  .lang-btn { padding: 7px 9px; font-size: 11.5px; min-height: 30px; }
   .brand-text { font-size: 15px; }
   .question-card { padding: 18px 16px; border-radius: 16px; }
   .option { padding: 13px 13px; font-size: 14.5px; }

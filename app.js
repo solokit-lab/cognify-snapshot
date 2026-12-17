@@ -1,11 +1,12 @@
 /* Cognify Snapshot — app controller.
  * Screens: intro → quiz (15) → result → pre-checkout.
+ * Bilingual (English / 한국어) with an instant switch in the header.
  * No network calls, no tracking, no external libraries.
  */
 (function () {
   'use strict';
 
-  var CONTENT = window.COGNIFY_CONTENT;
+  var CONTENT_ALL = window.COGNIFY_CONTENT;
   var ENGINE = window.Cognify;
 
   /* ── Configure the paid listing here ─────────────────────────────────
@@ -15,12 +16,34 @@
   var CHECKOUT_URL = 'https://solokitlab.gumroad.com/l/cognify-full-report';
 
   var $ = function (id) { return document.getElementById(id); };
-  var questions = CONTENT.questions;
   var state = { index: 0, answers: [] };
   var lastResult = null;
+  var lang = window.COGNIFY_LANG || 'en';
+
+  /* ── Language content helpers ─────────────────────────────────────── */
+  function C() { return CONTENT_ALL[lang] || CONTENT_ALL.en; }
+  function T(key) {
+    var bundle = C();
+    if (bundle.ui && bundle.ui[key] !== undefined) { return bundle.ui[key]; }
+    if (CONTENT_ALL.en.ui[key] !== undefined) { return CONTENT_ALL.en.ui[key]; }
+    return '';
+  }
+  function fmt(template, vars) {
+    return String(template).replace(/\{(\w+)\}/g, function (m, k) {
+      return (vars[k] !== undefined && vars[k] !== null) ? String(vars[k]) : m;
+    });
+  }
 
   /* ── Screen switching ─────────────────────────────────────────────── */
   var SCREENS = ['screen-intro', 'screen-quiz', 'screen-result', 'screen-checkout'];
+
+  function currentScreen() {
+    for (var i = 0; i < SCREENS.length; i++) {
+      var el = $(SCREENS[i]);
+      if (el && !el.hidden) { return SCREENS[i]; }
+    }
+    return 'screen-intro';
+  }
 
   function show(id) {
     SCREENS.forEach(function (s) {
@@ -38,17 +61,91 @@
     toast._timer = window.setTimeout(function () { t.hidden = true; }, 2400);
   }
 
+  /* ── Static interface strings ─────────────────────────────────────── */
+  function applyStatic() {
+    document.documentElement.lang = lang;
+
+    var title = $('screen-result').hidden ? T('docTitle')
+      : fmt(T('resultDocTitle'), { name: (lastResult ? C().archetypes[lastResult.archetype.key].name : '') });
+    document.title = title;
+
+    var desc = document.querySelector('meta[name="description"]');
+    if (desc) { desc.setAttribute('content', T('metaDescription')); }
+    var ogT = document.querySelector('meta[property="og:title"]');
+    if (ogT) { ogT.setAttribute('content', T('ogTitle')); }
+    var ogD = document.querySelector('meta[property="og:description"]');
+    if (ogD) { ogD.setAttribute('content', T('ogDescription')); }
+
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute('data-i18n');
+      nodes[i].textContent = T(key);
+    }
+
+    var htmlNodes = document.querySelectorAll('[data-i18n-html]');
+    for (var j = 0; j < htmlNodes.length; j++) {
+      var hkey = htmlNodes[j].getAttribute('data-i18n-html');
+      /* Our own strings only — never user or remote input. */
+      htmlNodes[j].innerHTML = fmt(T(hkey), { price: C().copy.price });
+    }
+
+    var ariaNodes = document.querySelectorAll('[data-i18n-aria]');
+    for (var k = 0; k < ariaNodes.length; k++) {
+      ariaNodes[k].setAttribute('aria-label', T(ariaNodes[k].getAttribute('data-i18n-aria')));
+    }
+
+    var copyNodes = document.querySelectorAll('[data-i18n-copy]');
+    for (var m = 0; m < copyNodes.length; m++) {
+      copyNodes[m].textContent = C().copy[copyNodes[m].getAttribute('data-i18n-copy')];
+    }
+
+    var buttons = document.querySelectorAll('.lang-btn');
+    for (var n = 0; n < buttons.length; n++) {
+      var on = buttons[n].getAttribute('data-lang') === lang;
+      buttons[n].setAttribute('aria-pressed', on ? 'true' : 'false');
+      buttons[n].classList.toggle('is-active', on);
+    }
+  }
+
+  /* Re-render whatever the visitor is looking at, in the current language. */
+  function refreshDynamic() {
+    var screen = currentScreen();
+    if (screen === 'screen-quiz') {
+      renderQuestion();
+    } else if (screen === 'screen-result' || screen === 'screen-checkout') {
+      if (lastResult) { renderResult(lastResult); }
+    }
+  }
+
+  function setLang(next, opts) {
+    var clean = (/^ko/i.test(next || '')) ? 'ko' : 'en';
+    if (clean === lang && !(opts && opts.force)) { return; }
+    lang = clean;
+    window.COGNIFY_LANG = lang;
+    applyStatic();
+    refreshDynamic();
+    if (!(opts && opts.skipUrl)) {
+      try {
+        var url = new URL(window.location.href);
+        url.searchParams.set('lang', lang);
+        window.history.replaceState(null, '', url.toString());
+      } catch (e) { /* file:// or old browser — the switch still works */ }
+    }
+  }
+
   /* ── Quiz ─────────────────────────────────────────────────────────── */
   function start() {
     state = { index: 0, answers: [] };
     show('screen-quiz');
+    applyStatic();
     renderQuestion();
   }
 
   function renderQuestion() {
+    var questions = C().questions;
     var q = questions[state.index];
     var total = questions.length;
-    $('progress-label').textContent = 'Question ' + (state.index + 1) + ' of ' + total;
+    $('progress-label').textContent = fmt(T('progressLabel'), { n: state.index + 1, total: total });
     $('progress-pct').textContent = Math.round(((state.index + 1) / total) * 100) + '%';
     var bar = $('progress-bar');
     bar.style.width = (((state.index + 1) / total) * 100) + '%';
@@ -81,7 +178,7 @@
 
   function choose(dim) {
     state.answers[state.index] = dim;
-    if (state.index === questions.length - 1) {
+    if (state.index === C().questions.length - 1) {
       finish();
       return;
     }
@@ -99,31 +196,39 @@
   function finish() {
     var result = ENGINE.score(state.answers);
     if (!result.ok) {
-      toast('Please answer all ' + questions.length + ' questions.');
+      toast(fmt(T('toastAnswerAll'), { n: C().questions.length }));
       return;
     }
     lastResult = result;
     renderResult(result);
     show('screen-result');
+    document.title = fmt(T('resultDocTitle'), { name: C().archetypes[result.archetype.key].name });
   }
 
   /* ── Result rendering ─────────────────────────────────────────────── */
   function pctText(n) { return Math.round(n) + '%'; }
 
-  function leanWord(diff) {
+  function leanKey(diff) {
     var d = Math.abs(diff);
-    if (d === 0) { return 'balanced'; }
-    if (d >= 40) { return 'strong'; }
-    if (d >= 20) { return 'clear'; }
-    return 'slight';
+    if (d >= 40) { return 'leanStrong'; }
+    if (d >= 20) { return 'leanClear'; }
+    return 'leanSlight';
+  }
+
+  function axisCaption(diff, leftLabel, lPct, rightLabel, rPct, leftSideKey, rightSideKey) {
+    var vars = { left: leftLabel, lpct: pctText(lPct), right: rightLabel, rpct: pctText(rPct) };
+    if (Math.abs(diff) < 0.05) { return fmt(T('axisBalanced'), vars); }
+    vars.lean = T(leanKey(diff));
+    vars.side = T(diff >= 0 ? leftSideKey : rightSideKey);
+    return fmt(T('axisCaption'), vars);
   }
 
   function renderResult(result) {
-    var a = CONTENT.archetypes[result.archetype.key];
+    var a = C().archetypes[result.archetype.key];
     var p = result.percents;
+    var ui = C().ui;
 
     $('arch-name').textContent = a.name;
-    document.title = 'You are ' + a.name + ' — Cognify Snapshot';
     $('arch-tagline').textContent = '"' + a.tagline + '"';
     $('arch-summary').textContent = a.summary;
     $('radar-note').textContent = a.radarNote;
@@ -135,7 +240,7 @@
     result.ranking.forEach(function (d) {
       var li = document.createElement('li');
       li.innerHTML = '<span></span><b></b>';
-      li.querySelector('span').textContent = d.label;
+      li.querySelector('span').textContent = ui.dims[d.key] || d.label;
       li.querySelector('b').textContent = pctText(d.percent);
       legend.appendChild(li);
     });
@@ -147,14 +252,14 @@
     placePin('axis-working', work);
 
     $('axis-processing-caption').textContent =
-      'Analytical ' + pctText(p.analytical) + ' · Intuitive ' + pctText(p.creative) +
-      ' — ' + leanWord(proc) + ' ' + (proc >= 0 ? 'analytical' : 'intuitive') + ' lean';
+      axisCaption(proc, ui.axisAnalytical, p.analytical, ui.axisIntuitive, p.creative,
+        'leanSideAnalytical', 'leanSideIntuitive');
     $('axis-working-caption').textContent =
-      'Structured ' + pctText(p.structured) + ' · Adaptive ' + pctText(p.adaptive) +
-      ' — ' + leanWord(work) + ' ' + (work >= 0 ? 'structured' : 'adaptive') + ' lean';
+      axisCaption(work, ui.axisStructured, p.structured, ui.axisAdaptive, p.adaptive,
+        'leanSideStructured', 'leanSideAdaptive');
 
-    $('dominant-dim').textContent = result.dominant.label + ' · ' + pctText(result.dominant.percent);
-    $('secondary-dim').textContent = result.secondary.label + ' · ' + pctText(result.secondary.percent);
+    $('dominant-dim').textContent = (ui.dims[result.dominant.key] || result.dominant.label) + ' · ' + pctText(result.dominant.percent);
+    $('secondary-dim').textContent = (ui.dims[result.secondary.key] || result.secondary.label) + ' · ' + pctText(result.secondary.percent);
 
     fillList('works-list', a.works);
     fillList('watch-list', a.watch);
@@ -163,7 +268,7 @@
 
     var inc = $('includes-list');
     inc.innerHTML = '';
-    CONTENT.copy.includes.forEach(function (line) {
+    C().copy.includes.forEach(function (line) {
       var li = document.createElement('li');
       li.textContent = line;
       inc.appendChild(li);
@@ -171,14 +276,14 @@
 
     var coInc = $('checkout-includes');
     coInc.innerHTML = '';
-    CONTENT.copy.includes.slice(0, 4).forEach(function (line) {
+    C().copy.includes.slice(0, 4).forEach(function (line) {
       var li = document.createElement('li');
       li.textContent = line;
       coInc.appendChild(li);
     });
 
     $('co-arch').textContent = a.name;
-    $('co-sub').textContent = 'Built around your result: ' + a.name;
+    $('co-sub').textContent = fmt(T('coSub'), { arch: a.name });
     $('checkout-continue').setAttribute('href', CHECKOUT_URL);
   }
 
@@ -204,9 +309,10 @@
 
   /* ── Radar chart (4 axes, hand-drawn SVG) ─────────────────────────── */
   function radarSVG(result) {
+    var ui = C().ui;
     var W = 340, H = 316, cx = 170, cy = 154, R = 104;
     var order = ['analytical', 'creative', 'adaptive', 'structured'];
-    var label = { analytical: 'Analytical', creative: 'Creative', adaptive: 'Adaptive', structured: 'Structured' };
+    var label = ui.dims;
     var angle = {
       analytical: -Math.PI / 2,
       creative: 0,
@@ -253,8 +359,12 @@
         '" font-family="Inter, sans-serif" font-size="10.5" fill="#8b93a1">' + Math.round(pct[d]) + '%</text>';
     });
 
-    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Style map: ' +
-      order.map(function (d) { return label[d] + ' ' + Math.round(pct[d]) + ' percent'; }).join(', ') + '">' +
+    var ariaItems = order.map(function (d) {
+      return fmt(ui.radarItem, { label: label[d], pct: Math.round(pct[d]) });
+    }).join(', ');
+
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' +
+      fmt(ui.radarAria, { items: ariaItems }) + '">' +
       grid + axes +
       '<polygon id="radar-shape" points="' + valuePoints + '" fill="rgba(79,70,229,0.16)" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round"/>' +
       dots + labels +
@@ -264,13 +374,17 @@
   /* ── Share ────────────────────────────────────────────────────────── */
   function shareResult() {
     if (!lastResult) { return; }
-    var a = CONTENT.archetypes[lastResult.archetype.key];
+    var a = C().archetypes[lastResult.archetype.key];
     var p = lastResult.percents;
-    var text = 'My Cognify Snapshot: ' + a.name + ' — ' + a.tagline + '\n' +
-      'Analytical ' + Math.round(p.analytical) + '% · Creative ' + Math.round(p.creative) +
-      '% · Structured ' + Math.round(p.structured) + '% · Adaptive ' + Math.round(p.adaptive) + '%\n' +
-      'Free, 3-minute cognitive style snapshot (for self-reflection & entertainment).';
-    var done = function () { toast('Copied to clipboard'); };
+    var text = fmt(T('shareText'), {
+      name: a.name,
+      tagline: a.tagline,
+      ap: Math.round(p.analytical),
+      cp: Math.round(p.creative),
+      sp: Math.round(p.structured),
+      adp: Math.round(p.adaptive)
+    });
+    var done = function () { toast(T('toastCopied')); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
     } else {
@@ -286,7 +400,7 @@
     ta.style.left = '-9999px';
     document.body.appendChild(ta);
     ta.select();
-    try { document.execCommand('copy'); done(); } catch (e) { toast('Copy failed — select the text manually'); }
+    try { document.execCommand('copy'); done(); } catch (e) { toast(T('toastCopyFail')); }
     document.body.removeChild(ta);
   }
 
@@ -297,14 +411,28 @@
     $('unlock-btn').addEventListener('click', function () {
       $('checkout-continue').setAttribute('href', CHECKOUT_URL);
       show('screen-checkout');
+      applyStatic();
+      document.title = T('docTitle');
     });
-    $('checkout-back').addEventListener('click', function () { show('screen-result'); });
+    $('checkout-back').addEventListener('click', function () {
+      show('screen-result');
+      if (lastResult) {
+        document.title = fmt(T('resultDocTitle'), { name: C().archetypes[lastResult.archetype.key].name });
+      }
+    });
     $('restart-btn').addEventListener('click', function () {
       state = { index: 0, answers: [] };
       show('screen-intro');
-      document.title = 'Cognify Snapshot — A 3-minute cognitive style test';
+      applyStatic();
     });
     $('share-btn').addEventListener('click', shareResult);
+
+    var langButtons = document.querySelectorAll('.lang-btn');
+    for (var i = 0; i < langButtons.length; i++) {
+      langButtons[i].addEventListener('click', function (e) {
+        setLang(e.currentTarget.getAttribute('data-lang'));
+      });
+    }
 
     document.addEventListener('keydown', function (e) {
       if ($('screen-quiz').hidden) { return; }
@@ -314,6 +442,8 @@
         if (opts[n - 1]) { opts[n - 1].click(); }
       }
     });
+
+    applyStatic();
   }
 
   if (document.readyState === 'loading') {
@@ -325,6 +455,8 @@
   // Exposed for QA / E2E only.
   window.CognifyApp = {
     getState: function () { return { index: state.index, answers: state.answers.slice() }; },
+    getLang: function () { return lang; },
+    setLang: function (next) { setLang(next); },
     configure: function (url) { CHECKOUT_URL = url; }
   };
 })();
