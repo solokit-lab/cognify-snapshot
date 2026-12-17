@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Cognify Snapshot — A 3-minute cognitive style test</title>
+<meta name="description" content="15 quick questions, about 3 minutes, and a visual snapshot of your cognitive style. For self-reflection and entertainment only — not a clinical or diagnostic test." />
+<meta name="theme-color" content="#ffffff" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Cognify Snapshot — A 3-minute cognitive style test" />
+<meta property="og:description" content="15 questions, about 3 minutes, and a visual snapshot of your cognitive style. Free, no sign-up. For self-reflection and entertainment only." />
+<meta name="twitter:card" content="summary" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%234F46E5'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2' fill='white'/%3E%3C/svg%3E" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand" aria-label="Cognify Snapshot">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="9" fill="url(#mg)"/><circle cx="16" cy="16" r="7.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="16" cy="16" r="2.2" fill="#fff"/><defs><linearGradient id="mg" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#5B54F0"/><stop offset="1" stop-color="#7C6CF6"/></linearGradient></defs></svg>
+      </span>
+      <span class="brand-text">Cognify <span class="brand-sub">Snapshot</span></span>
+    </div>
+    <span class="header-chip">15 questions · ~3 min</span>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ───────────────────────── INTRO ───────────────────────── -->
+  <section id="screen-intro" class="screen" aria-labelledby="intro-title">
+    <p class="legal" data-legal="top">
+      For self-reflection and entertainment purposes only. This is not a standardized, clinical, or diagnostic IQ test.
+    </p>
+
+    <div class="hero">
+      <span class="eyebrow">Cognitive style test</span>
+      <h1 id="intro-title">See how your mind<br class="br-desk" /> actually works.</h1>
+      <p class="lede">Fifteen short questions about how you focus, notice, decide, and adapt. In about three minutes you get a visual snapshot of your cognitive style and the archetype you lean toward.</p>
+      <div class="cta-row">
+        <button class="btn btn-primary btn-lg" id="start-btn" type="button">
+          Start the free test
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="cta-note">No sign-up · Nothing to install</span>
+      </div>
+      <ul class="facts" role="list">
+        <li><strong>15</strong> questions</li>
+        <li><strong>~3</strong> minutes</li>
+        <li><strong>4</strong> archetypes</li>
+        <li><strong>1</strong> free snapshot</li>
+      </ul>
+    </div>
+
+    <div class="archetype-strip" aria-label="The four archetypes">
+      <article class="arch-mini arch-1"><span class="dot"></span><h3>The Architect</h3><p>Structured · analytical</p></article>
+      <article class="arch-mini arch-2"><span class="dot"></span><h3>The Signal Hunter</h3><p>Analytical · adaptive</p></article>
+      <article class="arch-mini arch-3"><span class="dot"></span><h3>The Cartographer</h3><p>Creative · structured</p></article>
+      <article class="arch-mini arch-4"><span class="dot"></span><h3>The Explorer</h3><p>Creative · adaptive</p></article>
+    </div>
+
+    <div class="note-grid">
+      <div class="note">
+        <h4>What it measures</h4>
+        <p>Your self-reported thinking habits across four everyday dimensions: analytical, creative, structured, and adaptive.</p>
+      </div>
+      <div class="note">
+        <h4>What it does not do</h4>
+        <p>It does not measure intelligence, and it makes no medical or clinical claim. It is a mirror, not a verdict.</p>
+      </div>
+    </div>
+
+    <p class="legal" data-legal="bottom">
+      For self-reflection and entertainment purposes only. This is not a standardized, clinical, or diagnostic IQ test.
+    </p>
+  </section>
+
+  <!-- ───────────────────────── QUIZ ───────────────────────── -->
+  <section id="screen-quiz" class="screen" aria-labelledby="q-title" hidden>
+    <p class="legal legal-compact" data-legal="top">
+      For self-reflection and entertainment purposes only. This is not a standardized, clinical, or diagnostic IQ test.
+    </p>
+
+    <div class="quiz-head">
+      <div class="progress-meta">
+        <span id="progress-label">Question 1 of 15</span>
+        <span class="progress-pct" id="progress-pct">7%</span>
+      </div>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="15" aria-valuenow="1" aria-labelledby="progress-label">
+        <span id="progress-bar"></span>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <h2 id="q-title" class="question" tabindex="-1"></h2>
+      <div class="options" id="options" role="group" aria-labelledby="q-title"></div>
+      <div class="quiz-foot">
+        <button class="btn btn-ghost" id="back-btn" type="button">← Back</button>
+        <span class="hint">Pick the answer that sounds most like you</span>
+      </div>
+    </div>
+
+    <p class="legal legal-compact" data-legal="bottom">
+      For self-reflection and entertainment purposes only. This is not a standardized, clinical, or diagnostic IQ test.
+    </p>
+  </section>
+
+  <!-- ───────────────────────── RESULT ───────────────────────── -->
+  <section id="screen-result" class="screen" aria-labelledby="result-title" hidden>
+    <p class="legal" data-legal="top">
+      For self-reflection and entertainment purposes only. This is not a standardized, clinical, or diagnostic IQ test.
+    </p>
+
+    <div class="result-head">
+      <span class="eyebrow">Your snapshot</span>
+      <h1 id="result-title">You are <span id="arch-name">—</span></h1>
+      <p class="result-tagline" id="arch-tagline"></p>
+      <p class="result-summary" id="arch-summary"></p>
+    </div>
+
+    <div class="result-grid">
+      <div class="card chart-card">
+        <div class="card-head">
+          <h2>Your style map</h2>
+          <span class="muted-small" id="radar-note"></span>
+        </div>
+        <div class="radar-wrap" id="radar"></div>
+        <ul class="legend" id="legend" role="list"></ul>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Where you sit</h2></div>
+        <div class="axis-block">
+          <div class="axis-labels"><span>Analytical</span><span>Intuitive</span></div>
+          <div class="axis-track"><span class="axis-fill" id="axis-processing-fill"></span><span class="axis-mid"></span><span class="axis-pin" id="axis-processing-pin"></span></div>
+          <p class="axis-caption" id="axis-processing-caption"></p>
+        </div>
+        <div class="axis-block">
+          <div class="axis-labels"><span>Structured</span><span>Adaptive</span></div>
+          <div class="axis-track"><span class="axis-fill" id="axis-working-fill"></span><span class="axis-mid"></span><span class="axis-pin" id="axis-working-pin"></span></div>
+          <p class="axis-caption" id="axis-working-caption"></p>
+        </div>
+        <div class="dominant-row">
+          <div><span class="k">Strongest</span><span class="v" id="dominant-dim">—</span></div>
+          <div><span class="k">Close second</span><span class="v" id="secondary-dim">—</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-grid two">
+      <div class="card">
+        <div class="card-head"><h2>Where your style works best</h2></div>
+        <ul class="bullets" id="works-list"></ul>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>What to watch for</h2></div>
+        <ul class="bullets warn" id="watch-list"></ul>
+      </div>
+    </div>
+
+    <div class="card try-card">
+      <span class="eyebrow">Try this week</span>
+      <p id="try-this"></p>
+    </div>
+
+    <!-- Upsell -->
+    <aside class="upsell" id="upsell" aria-labelledby="upsell-title">
+      <div class="upsell-main">
+        <span class="pill">Full report · <span id="upsell-price">$4.99</span> one-time</span>
+        <h2 id="upsell-title">Unlock the full personalized strength &amp; focus breakdown</h2>
+        <p class="upsell-lede">Get your quick cognitive style snapshot in 3 minutes — unlock the full personalized strength &amp; focus breakdown ($4.99).</p>
+        <ul class="includes" id="includes-list" role="list"></ul>
+        <p class="upsell-hook" id="report-hook"></p>
+        <div class="upsell-what">
+          <h3>Three things the full report helps you do</h3>
+          <ul class="what-list" role="list">
+            <li><span class="what-num" aria-hidden="true">①</span><span>The reading order for each dimension&rsquo;s result</span></li>
+            <li><span class="what-num" aria-hidden="true">②</span><span>A format for organizing your strengths and growth points</span></li>
+            <li><span class="what-num" aria-hidden="true">③</span><span>A next-step action checklist to try this week</span></li>
+          </ul>
+        </div>
+        <p class="upsell-note">A self-check tool for reference only — it does not replace medical or psychological diagnosis.</p>
+      </div>
+      <div class="upsell-side">
+        <div class="price"><span class="cur">$</span>4<span class="dec">.99</span></div>
+        <span class="price-note">one-time · instant PDF download</span>
+        <button class="btn btn-primary btn-block" id="unlock-btn" type="button">Unlock the full report</button>
+        <a class="link-quiet" id="sample-link" href="Cognify_Sample_Report.pdf" target="_blank" rel="noopener">See a sample page (PDF)</a>
+        <span class="microcopy">Secure checkout via Gumroad · No subscription</span>
+      </div>
+    </aside>
+
+    <div class="result-actions">
+      <button class="btn btn-ghost" id="share-btn" type="button">Copy my result</button>
+      <button class="btn btn-ghost" id="restart-btn" type="button">Retake the test</button>
+    </div>
+
+    <details class="method">
+      <summary>How this score works (and its limits)</summary>
+      <p>Each of the 15 questions offers one answer per dimension: analytical, creative, structured, and adaptive. Your score for a dimension is simply how many times you chose it, shown as a share of 15. Two axes compare analytical against intuitive (creative) processing, and structured against adaptive working style; the quadrant you land in selects one of four archetypes. Ties resolve to the analytical and structured side.</p>
+      <p>This is a self-report reflection tool, not a psychometric instrument. It has no population norms, no validation study, and no clinical meaning. Results describe patterns in the answers you gave today, not your ability, potential, or any diagnosis. For self-reflection and entertainment purposes only.</p>
+    </details>
+
+    <p class="legal" data-legal="bottom">
+      For self-reflection and entertainment purposes only. This is not a standardized, clinical, or diagnostic IQ test.
+    </p>
+  </section>
+
+  <!-- ───────────────────────── PRE-CHECKOUT ───────────────────────── -->
+  <section id="screen-checkout" class="screen narrow" aria-labelledby="co-title" hidden>
+    <p class="legal" data-legal="top">
+      For self-reflection and entertainment purposes only. This is not a standardized, clinical, or diagnostic IQ test.
+    </p>
+
+    <button class="btn btn-ghost back-link" id="checkout-back" type="button">← Back to my result</button>
+
+    <div class="card order">
+      <span class="eyebrow">Order summary</span>
+      <h1 id="co-title">Cognify Full Report Kit</h1>
+      <p class="order-sub" id="co-sub">Built around your result: The Architect</p>
+
+      <table class="order-table">
+        <tbody>
+          <tr><th scope="row">Your archetype playbook</th><td>12-page PDF · <span id="co-arch">The Architect</span></td></tr>
+          <tr><th scope="row">The other three playbooks</th><td>12 pages each, same edition</td></tr>
+          <tr><th scope="row">30-day focus routine worksheet</th><td>Printable PDF</td></tr>
+          <tr><th scope="row">Format</th><td>Instant digital download (ZIP, PDF)</td></tr>
+          <tr><th scope="row">Updates</th><td>Free revisions of this edition</td></tr>
+          <tr><th scope="row">Billing</th><td>One-time, no subscription</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">Total</th><td class="total">$4.99 USD</td></tr>
+        </tfoot>
+      </table>
+
+      <ul class="includes compact" id="checkout-includes" role="list"></ul>
+
+      <a class="btn btn-primary btn-block" id="checkout-continue" href="https://gumroad.com/l/cognify-full-report" rel="noopener">Continue to secure checkout — $4.99</a>
+      <p class="microcopy center">You will finish payment on Gumroad. Nothing is charged on this page.</p>
+    </div>
+
+    <div class="card callout">
+      <h2>Before you buy — please read</h2>
+      <p>This report is a self-reflection and entertainment product. It is not a standardized, clinical, or diagnostic IQ test, and it does not measure intelligence, predict performance, income, or success. It describes the answer patterns you gave in this session and offers practical exercises to try. If you are looking for an assessment for a medical, educational, or hiring decision, please use a qualified professional instead.</p>
+      <p>Digital product: because the files are delivered instantly, refunds are handled under Gumroad's standard policy for digital goods. If a file will not open, contact support and it will be replaced.</p>
+    </div>
+
+    <p class="legal" data-legal="bottom">
+      For self-reflection and entertainment purposes only. This is not a standardized, clinical, or diagnostic IQ test.
+    </p>
+  </section>
+
+  <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>© 2026 Cognify Snapshot</span>
+    <span class="dot-sep">·</span>
+    <span>Self-reflection &amp; entertainment only</span>
+    <span class="dot-sep">·</span>
+    <a href="Cognify_Sample_Report.pdf" target="_blank" rel="noopener">Sample report</a>
+  </div>
+</footer>
+
+<script src="scoring.js"></script>
+<script src="quiz-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
