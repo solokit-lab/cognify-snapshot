@@ -366,7 +366,7 @@ window.COGNIFY_CONTENT = {
       calloutP1: 'This report is a self-reflection and entertainment product. It is not a standardized, clinical, or diagnostic IQ test, and it does not measure intelligence, predict performance, income, or success. It describes the answer patterns you gave in this session and offers practical exercises to try. If you are looking for an assessment for a medical, educational, or hiring decision, please use a qualified professional instead.',
       calloutP2: 'Digital product: because the files are delivered instantly, refunds are handled under Gumroad\'s standard policy for digital goods. If a file will not open, contact support and it will be replaced.',
 
-      footerCopy: '© 2026 Solokit Lab',
+      footerCopy: '© 2026 Solokit Lab — More free tools & kits',
       footerLegal: 'Self-reflection &amp; entertainment only',
       footerLocal: 'Runs 100% in your browser · no data collected',
       footerSample: 'Sample report',
@@ -739,7 +739,7 @@ window.COGNIFY_CONTENT = {
       calloutP1: '이 리포트는 자가 성찰과 오락을 위한 결과물입니다. 표준화된 임상·진단용 IQ 테스트가 아니며, 지능을 측정하거나 성과·소득·성공을 예측하지 않습니다. 이번 세션에서 고른 답의 패턴을 설명하고, 해볼 수 있는 실용적인 연습을 제안합니다. 의학적·교육적·채용 판단을 위한 평가가 필요하다면 자격을 갖춘 전문가와 상담하세요.',
       calloutP2: '디지털 상품: 파일이 즉시 전달되므로 환불은 디지털 상품에 대한 Gumroad의 표준 정책을 따릅니다. 파일이 열리지 않으면 문의해 주세요. 교체해 드립니다.',
 
-      footerCopy: '© 2026 Solokit Lab',
+      footerCopy: '© 2026 Solokit Lab — 무료 도구·킷 더 보기',
       footerLegal: '자가 성찰·오락 목적',
       footerLocal: '브라우저 안에서만 실행 · 개인정보 미수집',
       footerSample: '샘플 리포트',
