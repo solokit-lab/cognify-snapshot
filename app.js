@@ -13,7 +13,7 @@
      Replace with the live Gumroad product URL once the $4.99 listing is
      published. The pre-checkout screen is shown first, so this link is
      only reached after the buyer has seen the price and the disclaimer. */
-  var CHECKOUT_URL = 'https://solokitlab.gumroad.com/l/cognify-full-report';
+  var CHECKOUT_URL = 'https://solokitlab.gumroad.com/l/cognify-full-report?utm_source=cognify-snapshot&utm_medium=webapp&utm_campaign=cognify-full-report';
 
   var $ = function (id) { return document.getElementById(id); };
   var state = { index: 0, answers: [] };

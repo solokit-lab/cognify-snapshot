@@ -321,7 +321,7 @@ window.COGNIFY_CONTENT = {
 
       upsellPill: 'Full report · <span id="upsell-price">{price}</span> one-time',
       upsellH: 'Unlock the full personalized strength &amp; focus breakdown',
-      upsellLede: 'Get your quick cognitive style snapshot in 3 minutes — unlock the full personalized strength &amp; focus breakdown ($4.99).',
+      upsellLede: 'Your 12-page playbook for this style: strengths, friction points, a 90-minute focus protocol, a decision playbook and a 30-day routine — one-time $4.99.',
       upsellWhatH: 'Three things the full report helps you do',
       what1: 'The reading order for each dimension&rsquo;s result',
       what2: 'A format for organizing your strengths and growth points',
@@ -370,6 +370,12 @@ window.COGNIFY_CONTENT = {
       footerLegal: 'Self-reflection &amp; entertainment only',
       footerLocal: 'Runs 100% in your browser · no data collected',
       footerSample: 'Sample report',
+      crossEyebrow: 'More from Solokit Lab',
+      crossTitle: 'Free 1-tab daily sheet · 4-Tracker Bundle',
+      crossLede: 'Run your own work too? The free Solopreneur Today 1-tab sheet ($0) and the Solopreneur Operations 4-Tracker Bundle ($49, regular $79) live in the same shop.',
+      crossLite: 'Get the free sheet ($0) →',
+      crossBundle: 'Get the 4-Tracker Bundle ($49) →',
+      crossLadder: 'See the 3-step ladder →',
 
       dims: { analytical: 'Analytical', creative: 'Creative', structured: 'Structured', adaptive: 'Adaptive' },
       archNames: {
@@ -694,7 +700,7 @@ window.COGNIFY_CONTENT = {
 
       upsellPill: '풀 리포트 · <span id="upsell-price">{price}</span> 1회 결제',
       upsellH: '강점과 집중력, 나에게 맞춘 풀 분석 열기',
-      upsellLede: '3분이면 나의 인지 스타일 스냅샷을 볼 수 있습니다 — 강점과 집중력에 대한 개인 맞춤 풀 분석을 열어 보세요 ($4.99).',
+      upsellLede: '내 유형 12페이지 플레이북: 강점, 걸림돌, 90분 집중 프로토콜, 결정 플레이북, 30일 루틴 — 1회 결제 $4.99.',
       upsellWhatH: '풀 리포트가 도와주는 세 가지',
       what1: '각 축의 결과를 읽는 순서',
       what2: '강점과 성장 지점을 정리하는 형식',
@@ -743,6 +749,12 @@ window.COGNIFY_CONTENT = {
       footerLegal: '자가 성찰·오락 목적',
       footerLocal: '브라우저 안에서만 실행 · 개인정보 미수집',
       footerSample: '샘플 리포트',
+      crossEyebrow: 'Solokit Lab 더 보기',
+      crossTitle: '무료 1탭 시트 · 4-Tracker 번들',
+      crossLede: '내 업무도 정리한다면? 오늘 할 일·들어올 돈·연체를 한 탭에 보는 무료 1탭 시트($0)와 견적·파이프라인·콘텐츠·현금흐름 4-Tracker 번들($49, 정가 $79)이 같은 상점에 있어요.',
+      crossLite: '무료 1탭 시트 받기 ($0) →',
+      crossBundle: '4-Tracker 번들 ($49) →',
+      crossLadder: '3단 가격 사다리 보기 →',
 
       dims: { analytical: '분석형', creative: '창의형', structured: '구조형', adaptive: '적응형' },
       archNames: {
