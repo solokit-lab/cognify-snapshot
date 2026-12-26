@@ -370,12 +370,16 @@ window.COGNIFY_CONTENT = {
       footerLegal: 'Self-reflection &amp; entertainment only',
       footerLocal: 'Runs 100% in your browser · no data collected',
       footerSample: 'Sample report',
+      footerSaju: 'Saju Insight — free Four Pillars chart',
+      ariaFooterX: 'Solokit Lab on X — @solokitlab (opens in a new tab)',
+      ariaFooterThreads: 'Solokit Lab on Threads — @solokit.lab (opens in a new tab)',
       crossEyebrow: 'More from Solokit Lab',
       crossTitle: 'Free 1-tab daily sheet · 4-Tracker Bundle',
       crossLede: 'Run your own work too? The free Solopreneur Today 1-tab sheet ($0) and the Solopreneur Operations 4-Tracker Bundle ($49, regular $79) live in the same shop.',
       crossLite: 'Get the free sheet ($0) →',
       crossBundle: 'Get the 4-Tracker Bundle ($49) →',
       crossLadder: 'See the 3-step ladder →',
+      crossSaju: 'Try Saju Insight — free Four Pillars chart →',
 
       dims: { analytical: 'Analytical', creative: 'Creative', structured: 'Structured', adaptive: 'Adaptive' },
       archNames: {
@@ -749,12 +753,16 @@ window.COGNIFY_CONTENT = {
       footerLegal: '자가 성찰·오락 목적',
       footerLocal: '브라우저 안에서만 실행 · 개인정보 미수집',
       footerSample: '샘플 리포트',
+      footerSaju: '사주 인사이트 — 무료 사주팔자 차트',
+      ariaFooterX: 'Solokit Lab X 계정 — @solokitlab (새 창)',
+      ariaFooterThreads: 'Solokit Lab Threads 계정 — @solokit.lab (새 창)',
       crossEyebrow: 'Solokit Lab 더 보기',
       crossTitle: '무료 1탭 시트 · 4-Tracker 번들',
       crossLede: '내 업무도 정리한다면? 오늘 할 일·들어올 돈·연체를 한 탭에 보는 무료 1탭 시트($0)와 견적·파이프라인·콘텐츠·현금흐름 4-Tracker 번들($49, 정가 $79)이 같은 상점에 있어요.',
       crossLite: '무료 1탭 시트 받기 ($0) →',
       crossBundle: '4-Tracker 번들 ($49) →',
       crossLadder: '3단 가격 사다리 보기 →',
+      crossSaju: '사주 인사이트 무료로 보기 →',
 
       dims: { analytical: '분석형', creative: '창의형', structured: '구조형', adaptive: '적응형' },
       archNames: {
